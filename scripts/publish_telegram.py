@@ -29,7 +29,9 @@ if not isinstance(offers, list):
 def valid_offer(item):
     if not isinstance(item, dict) or item.get("approved") is not True:
         return False
-    if not all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "title", "url")):
+    if not isinstance(item.get("id"), (str, int)) or isinstance(item.get("id"), bool):
+        return False
+    if not all(isinstance(item.get(k), str) and item[k].strip() for k in ("title", "url")):
         return False
     parsed = urllib.parse.urlparse(item["url"].strip())
     return parsed.scheme in ("https", "http") and bool(parsed.netloc)
@@ -38,7 +40,7 @@ sent = 0
 for offer in offers:
     if not valid_offer(offer):
         continue
-    offer_id = offer["id"].strip()
+    offer_id = str(offer["id"]).strip()
     if offer_id in published:
         continue
 
