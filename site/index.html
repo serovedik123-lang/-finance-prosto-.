@@ -3,97 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Подборка выгодных покупок, скидок и полезных предложений.">
-  <meta name="theme-color" content="#f6f7fb">
-  <title>Выгодно — находи лучшие предложения</title>
+  <meta name="description" content="Умная Покупка — полезные находки, выгодные покупки и скидки. Покупай разумно — не переплачивай!">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Умная Покупка — скидки и находки</title>
+  <link rel="canonical" href="https://golden-lamington-1de8cf.netlify.app/">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Выгодно — главная"><span class="brand-mark">в</span>выгодно</a>
+    <a class="brand" href="./" aria-label="Умная Покупка — главная"><span class="brand-mark">У</span>Умная Покупка</a>
     <nav aria-label="Главная навигация">
-      <a href="#offers">Предложения</a>
-      <a href="#guides">Гиды</a>
       <a href="#categories">Категории</a>
-      <a href="#about">Как это работает</a>
+      <a href="#finds">Свежие находки</a>
+      <a href="#about">О проекте</a>
     </nav>
-    <a class="telegram-link" href="#subscribe">Telegram <span aria-hidden="true">↗</span></a>
+    <a class="telegram-link" href="https://t.me/umnaya_pokupka2026" target="_blank" rel="noopener noreferrer">Наш Telegram ↗</a>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Умные покупки без лишних трат</p>
-        <h1>Покупай нужное.<br><span>Плати меньше.</span></h1>
-        <p class="hero-text">Собираем интересные скидки и полезные предложения в одном месте. Без бесконечного поиска и сомнительных акций.</p>
-        <a class="primary-button" href="#offers">Смотреть предложения <span aria-hidden="true">→</span></a>
-        <p class="small-note">Подборка будет пополняться по мере подключения партнёрских программ.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Покупай разумно — не переплачивай</p>
+        <h1>Полезные находки.<br><span>Выгодные покупки.</span></h1>
+        <p class="hero-text">Собираем интересные товары, полезные вещи и выгодные предложения российских магазинов. Помогаем выбирать осознанно и не тратить лишнего.</p>
+        <a class="primary-button" href="#finds">Смотреть находки <span aria-hidden="true">→</span></a>
+        <p class="small-note">Цены и наличие могут меняться — проверяйте условия на сайте продавца.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="art-card art-card-back"><span>выгодная находка</span><strong>−20%</strong></div>
-        <div class="art-card art-card-front"><span class="spark">✳</span><p>Покупки<br>с умом</p><div class="art-line"></div><small>Меньше цена — больше пользы</small></div>
-        <div class="floating-tag">хорошая цена <b>✓</b></div>
+        <div class="art-card art-card-back"><span>умная покупка</span><strong>✓</strong></div>
+        <div class="art-card art-card-front"><span class="spark">✳</span><p>Покупки<br>с умом</p><div class="art-line"></div><small>Меньше переплат — больше пользы</small></div>
+        <div class="floating-tag">полезные находки <b>✓</b></div>
       </div>
     </section>
 
     <section class="section" id="categories">
       <div class="section-heading">
-        <div><p class="eyebrow">Навигация</p><h2>Что ищем сегодня?</h2></div>
-        <p class="section-hint">Выбери категорию — позже здесь появятся проверенные предложения.</p>
+        <div><p class="eyebrow">Навигация</p><h2>Выбирай по категориям</h2></div>
+        <p class="section-hint">Ищи полезные товары для повседневных задач.</p>
       </div>
       <div class="category-grid">
-        <button class="category-card" data-category="Дом" type="button"><span class="category-icon">⌂</span><b>Для дома</b><small>Уют и полезные вещи</small></button>
-        <button class="category-card" data-category="Техника" type="button"><span class="category-icon">▣</span><b>Техника</b><small>Гаджеты и электроника</small></button>
-        <button class="category-card" data-category="Красота" type="button"><span class="category-icon">✿</span><b>Красота</b><small>Уход и повседневное</small></button>
-        <button class="category-card" data-category="Одежда" type="button"><span class="category-icon">◇</span><b>Одежда</b><small>Стиль на каждый день</small></button>
-        <button class="category-card" data-category="Детям" type="button"><span class="category-icon">♡</span><b>Детям</b><small>Для малышей и семьи</small></button>
-        <button class="category-card" data-category="Разное" type="button"><span class="category-icon">✳</span><b>Разное</b><small>Интересные находки</small></button>
+        <button class="category-card" data-category="Дом" type="button" aria-pressed="false"><span class="category-icon">⌂</span><b>Для дома</b><small>Уют и полезные вещи</small></button>
+        <button class="category-card" data-category="Авто" type="button" aria-pressed="false"><span class="category-icon">▰</span><b>Для автомобиля</b><small>Практичные автотовары</small></button>
+        <button class="category-card" data-category="Гаджеты" type="button" aria-pressed="false"><span class="category-icon">▣</span><b>Гаджеты</b><small>Техника и аксессуары</small></button>
+        <button class="category-card" data-category="Дача" type="button" aria-pressed="false"><span class="category-icon">⌂</span><b>Для дачи</b><small>Сад и загородный быт</small></button>
       </div>
     </section>
 
-
-    <section class="section guides-section" id="guides">
+    <section class="section offers-section" id="finds">
       <div class="section-heading">
-        <div><p class="eyebrow">Покупаем осознанно</p><h2>Короткие гиды покупателя</h2></div>
-        <p class="section-hint">Практичные критерии выбора — без навязчивой рекламы и обещаний чудесных скидок.</p>
-      </div>
-      <div class="guide-grid">
-        <a class="guide-card" href="./guides/powerbank.html"><span>01 · ГАДЖЕТЫ</span><b>Как выбрать внешний аккумулятор</b><small>Ёмкость, мощность, разъёмы и безопасность</small><em>Читать гид →</em></a>
-        <a class="guide-card" href="./guides/headphones.html"><span>02 · ТЕХНИКА</span><b>На что смотреть при выборе наушников</b><small>Посадка, звук, микрофон и автономность</small><em>Читать гид →</em></a>
-        <a class="guide-card" href="./guides/kettle.html"><span>03 · ДЛЯ ДОМА</span><b>Как выбрать электрический чайник</b><small>Материалы, объём, мощность и уход</small><em>Читать гид →</em></a>
-      </div>
-    </section>
-
-    <section class="section offers-section" id="offers">
-      <div class="section-heading">
-        <div><p class="eyebrow">Свежая подборка</p><h2>Выгодные предложения</h2></div>
-        <span class="status-pill"><span></span> Подготовка каталога</span>
+        <div><p class="eyebrow">Свежая подборка</p><h2>Свежие находки</h2></div>
+        <span class="status-pill"><span></span> Каталог пополняется</span>
       </div>
       <div class="deal-grid" id="deal-grid" hidden aria-live="polite"></div>
       <div class="empty-state" id="empty-state">
         <div class="empty-icon">✳</div>
-        <h3>Скоро здесь будут реальные предложения</h3>
-        <p>Сейчас мы настраиваем каталог и подключаем партнёрские ссылки. Не будем показывать выдуманные скидки или вести на непроверенные магазины.</p>
-        <button class="text-button" id="reset-category" type="button">Показать все категории</button>
+        <h3>Подборка готовится</h3>
+        <p>Как только появятся проверенные предложения и партнёрские ссылки, здесь будут товары с фотографиями, ценами и ссылками на покупку. Непроверенные скидки мы не публикуем.</p>
+        <button class="text-button" id="reset-category" type="button">Показать все находки</button>
       </div>
     </section>
 
     <section class="about-band" id="about">
-      <div><p class="eyebrow">Просто и прозрачно</p><h2>Как это работает</h2></div>
+      <div><p class="eyebrow">Просто и прозрачно</p><h2>Почему «Умная Покупка»?</h2></div>
       <div class="steps">
-        <article><span>01</span><h3>Находим</h3><p>Отбираем полезные товары и предложения в магазинах-партнёрах.</p></article>
-        <article><span>02</span><h3>Проверяем</h3><p>Проверяем описание, цену и ссылку перед добавлением в каталог.</p></article>
-        <article><span>03</span><h3>Переходишь</h3><p>Покупка оформляется на сайте магазина. Если ссылка партнёрская, проект может получить комиссию.</p></article>
+        <article><span>01</span><h3>Ищем полезное</h3><p>Отбираем товары и предложения, которые могут пригодиться в повседневной жизни.</p></article>
+        <article><span>02</span><h3>Проверяем</h3><p>Перед публикацией проверяем описание, цену и ссылку на товар.</p></article>
+        <article><span>03</span><h3>Покупаешь сам</h3><p>Покупка оформляется на сайте магазина. По партнёрской ссылке проект может получить комиссию без доплаты для покупателя.</p></article>
       </div>
     </section>
 
     <section class="subscribe" id="subscribe">
-      <div><p class="eyebrow">Будь на связи</p><h2>Полезные находки — в Telegram</h2><p>Канал подключим после подготовки первых проверенных предложений.</p></div>
-      <span class="telegram-placeholder">Telegram-канал готовится</span>
+      <div><p class="eyebrow">Будь в курсе скидок</p><h2>Полезные находки — в Telegram</h2><p>Подписывайся, чтобы не пропускать новые подборки.</p></div>
+      <a class="primary-button" href="https://t.me/umnaya_pokupka2026" target="_blank" rel="noopener noreferrer">Открыть канал ↗</a>
     </section>
   </main>
 
-  <footer><a class="brand" href="./"><span class="brand-mark">в</span>выгодно</a><p>Информационная подборка. Цены и условия акций уточняйте у продавца.</p><small>© <span id="year"></span> Выгодно</small></footer>
+  <footer><a class="brand" href="./"><span class="brand-mark">У</span>Умная Покупка</a><p>Информационная подборка. Цены, наличие и условия акций уточняйте у продавца. Некоторые ссылки могут быть партнёрскими.</p><small>© <span id="year"></span> Умная Покупка</small></footer>
   <script src="./app.js"></script>
 </body>
 </html>
