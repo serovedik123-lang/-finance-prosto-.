@@ -21,6 +21,7 @@
   function render() {
     if (!grid || !empty) return;
     const visible = deals.filter((deal) =>
+      deal.approved === true &&
       (!activeCategory || deal.category === activeCategory)
     );
     grid.replaceChildren();
@@ -33,7 +34,7 @@
         const image = document.createElement("img");
         image.className = "deal-image";
         image.src = safeHttpUrl(deal.image);
-        image.alt = "";
+        image.alt = deal.title;
         image.loading = "lazy";
         card.appendChild(image);
       } else {
@@ -74,16 +75,15 @@
 
     grid.hidden = visible.length === 0;
     empty.hidden = visible.length > 0;
-    if (visible.length === 0 && activeCategory) {
+    if (visible.length === 0) {
       const heading = empty.querySelector("h3");
       const message = empty.querySelector("p");
-      if (heading) heading.textContent = "В этой категории пока нет предложений";
-      if (message) message.textContent = "Мы добавим сюда товары, когда появятся проверенные предложения с рабочими партнёрскими ссылками.";
-    } else if (visible.length === 0) {
-      const heading = empty.querySelector("h3");
-      const message = empty.querySelector("p");
-      if (heading) heading.textContent = "Скоро здесь будут реальные предложения";
-      if (message) message.textContent = "Сейчас мы настраиваем каталог и подключаем партнёрские ссылки. Не будем показывать выдуманные скидки или вести на непроверенные магазины.";
+      if (heading) heading.textContent = activeCategory
+        ? "В этой категории пока нет находок"
+        : "Подборка готовится";
+      if (message) message.textContent = activeCategory
+        ? "Добавим сюда товары, когда появятся проверенные предложения с рабочими ссылками."
+        : "Как только появятся проверенные предложения и партнёрские ссылки, здесь будут товары с фотографиями, ценами и ссылками на покупку. Непроверенные скидки мы не публикуем.";
     }
 
     cards.forEach((card) => {
@@ -97,7 +97,7 @@
     card.addEventListener("click", () => {
       activeCategory = activeCategory === card.dataset.category ? "" : card.dataset.category;
       render();
-      document.getElementById("offers")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("finds")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
@@ -114,8 +114,11 @@
     .then((data) => {
       if (!Array.isArray(data)) return;
       deals = data.filter((deal) =>
-        deal && typeof deal.title === "string" &&
-        typeof deal.url === "string" && safeHttpUrl(deal.url)
+        deal &&
+        deal.approved === true &&
+        typeof deal.title === "string" &&
+        typeof deal.url === "string" &&
+        safeHttpUrl(deal.url)
       );
       render();
     })
