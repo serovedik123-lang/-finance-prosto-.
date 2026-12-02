@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://golden-lamington-1de8cf.netlify.app/sitemap.xml
