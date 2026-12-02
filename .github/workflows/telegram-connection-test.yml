@@ -1,0 +1,58 @@
+name: Telegram channel connection test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send-test-message:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send a test message to the Telegram channel
+        env:
+          BOT_TOKEN: ${{ secrets.SMARTFINANCEPROBOT }}
+          CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("CHANNEL_ID", "").strip()
+
+          if not token or not chat_id:
+              print("Required GitHub Secrets are missing: SMARTFINANCEPROBOT or TELEGRAM_CHANNEL_ID.")
+              sys.exit(1)
+
+          payload = {
+              "chat_id": chat_id,
+              "text": "🤖 Проверка связи: бот «Умная Покупка» подключён к каналу. Скоро здесь появятся проверенные выгодные предложения."
+          }
+          request = urllib.request.Request(
+              "https://api.telegram.org/bot" + token + "/sendMessage",
+              data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+              if result.get("ok"):
+                  print("Успешно: тестовое сообщение отправлено в Telegram-канал.")
+              else:
+                  print("Telegram API отклонил сообщение. Проверьте права бота и значение TELEGRAM_CHANNEL_ID.")
+                  sys.exit(1)
+          except urllib.error.HTTPError as error:
+              print("Telegram API вернул HTTP", error.code, "- проверьте токен, ID канала и права бота.")
+              sys.exit(1)
+          except Exception as error:
+              print("Не удалось отправить сообщение:", type(error).__name__)
+              sys.exit(1)
+          PY
