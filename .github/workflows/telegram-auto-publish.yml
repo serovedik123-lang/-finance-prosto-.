@@ -1,0 +1,43 @@
+name: Telegram automatic offers publisher
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-auto-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish approved offers
+        env:
+          BOT_TOKEN: ${{ secrets.SMARTFINANCEPROBOT }}
+          CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python scripts/publish_telegram.py
+
+      - name: Save publication history
+        run: |
+          if ! git diff --quiet -- published.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add published.json
+            git commit -m "Update Telegram publication history"
+            git push
+          fi
