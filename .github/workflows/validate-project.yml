@@ -1,0 +1,43 @@
+name: Validate project
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check publisher syntax
+        run: python -m py_compile scripts/publish_telegram.py
+
+      - name: Validate offers JSON
+        run: python -m json.tool site/offers.json > /dev/null
+
+      - name: Confirm catalogue is an array
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          offers = json.loads(Path("site/offers.json").read_text(encoding="utf-8"))
+          if not isinstance(offers, list):
+              raise SystemExit("site/offers.json must contain a JSON array")
+          print(f"Catalogue structure is valid ({len(offers)} offers).")
+          PY
