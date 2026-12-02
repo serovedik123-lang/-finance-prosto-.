@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подборки полезных товаров, выгодных предложений и скидок. Находите интересное и покупайте осознанно.">
+  <meta name="theme-color" content="#101827">
+  <title>Выгодный выбор — находки и предложения</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Выгодный выбор — главная"><span class="brand-mark">В</span><span>выгодный<span class="brand-accent">выбор</span></span></a>
+    <nav><a href="# подборки">Подборки</a><a href="#about">О проекте</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">УМНЫЕ ПОКУПКИ НАЧИНАЮТСЯ ЗДЕСЬ</p>
+        <h1>Хорошие находки.<br><span>Разумные покупки.</span></h1>
+        <p class="hero-text">Собираем интересные товары и предложения в одном месте, чтобы вам было проще выбирать и не переплачивать.</p>
+        <a class="button button-light" href="# подборки">Смотреть подборки <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="tag tag-top">умный выбор</div><div class="tag tag-bottom">выгодные находки</div><div class="spark">✳</div></div>
+    </section>
+
+    <section class="benefits" aria-label="Преимущества">
+      <div><span class="benefit-icon">⌕</span><span><b>Отбираем</b><small>интересные предложения</small></span></div>
+      <div><span class="benefit-icon">◇</span><span><b>Сравниваем</b><small>чтобы проще выбирать</small></span></div>
+      <div><span class="benefit-icon">↗</span><span><b>Обновляем</b><small>по мере появления находок</small></span></div>
+    </section>
+
+    <section class="deals-section" id=" подборки">
+      <div class="section-heading"><div><p class="eyebrow">НАШИ РЕКОМЕНДАЦИИ</p><h2>Подборки товаров</h2></div><p class="section-note">Только предложения с проверенной ссылкой появятся здесь.</p></div>
+      <form class="search" method="get" action="/">
+        <label class="sr-only" for="q">Поиск товаров</label><input id="q" name="q" value="{{ query }}" placeholder="Что ищем сегодня?">
+        <button type="submit" aria-label="Искать">Найти</button>
+      </form>
+      {% if categories %}
+      <div class="filters"><a class="{{ 'selected' if not active_category else '' }}" href="/">Все</a>{% for category in categories %}<a class="{{ 'selected' if active_category == category else '' }}" href="/?category={{ category|urlencode }}">{{ category }}</a>{% endfor %}</div>
+      {% endif %}
+      {% if deals %}
+      <div class="deal-grid">
+        {% for deal in deals %}
+        <article class="deal-card">
+          {% if deal.image %}<img class="deal-image" src="{{ deal.image }}" alt="" loading="lazy">{% else %}<div class="deal-placeholder">✳</div>{% endif %}
+          <div class="deal-body"><span class="deal-category">{{ deal.category or 'Находка' }}</span><h3>{{ deal.title }}</h3><p>{{ deal.description }}</p>
+            {% if deal.price %}<div class="deal-price">{{ deal.price }}</div>{% endif %}
+            <a class="button button-dark" href="/go/{{ deal.id }}" target="_blank" rel="nofollow sponsored noopener">Посмотреть предложение <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><div class="empty-icon">✳</div><h3>Готовим первые подборки</h3><p>Сейчас настраиваем каталог. Скоро здесь появятся реальные предложения с рабочими ссылками партнёров.</p></div>
+      {% endif %}
+    </section>
+
+    <section class="about" id="about"><div><p class="eyebrow">О ПРОЕКТЕ</p><h2>Меньше поисков.<br>Больше удачных находок.</h2></div><p>«Выгодный выбор» — независимая подборка товаров и предложений. Мы стремимся указывать понятную информацию и вести только на проверенные страницы магазинов.</p></section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark">В</span><span>выгодный<span class="brand-accent">выбор</span></span></a><p>© {{ 2026 }} Выгодный выбор</p><small>Некоторые ссылки в каталоге могут быть партнёрскими. Если вы переходите по ним и совершаете покупку, проект может получить комиссию — для вас цена не меняется.</small></footer>
+</body>
+</html>
