@@ -1,122 +1,69 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash
-import sqlite3
-from werkzeug.security import generate_password_hash, check_password_hash
-from functools import wraps
+import json
+import os
+from pathlib import Path
 
-app = Flask(__name__)
-app.secret_key = "change-this-secret-key"
-DB_NAME = "users.db"
+from flask import Flask, abort, render_template, request
 
-def get_db():
-    conn = sqlite3.connect(DB_NAME)
-    conn.row_factory = sqlite3.Row
-    return conn
+BASE_DIR = Path(__file__).resolve().parent
+app = Flask(__name__, template_folder="templates", static_folder="static")
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "local-dev-only-change-before-deploy")
 
-def init_db():
-    conn = get_db()
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
-            balance REAL NOT NULL DEFAULT 0
-        )
-    """)
-    conn.commit()
-    conn.close()
 
-def login_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if "user_id" not in session:
-            return redirect(url_for("login"))
-        return f(*args, **kwargs)
-    return decorated
+def load_deals():
+    path = BASE_DIR / "deals.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
 
-@app.route("/")
+
+@app.get("/")
 def index():
-    return render_template("index.html")
+    deals = [item for item in load_deals() if item.get("title") and item.get("url")]
+    category = request.args.get("category", "").strip()
+    query = request.args.get("q", "").strip().lower()
 
-@app.route("/register", methods=["GET", "POST"])
-def register():
-    if request.method == "POST":
-        username = request.form["username"].strip()
-        password = request.form["password"].strip()
+    if category:
+        deals = [item for item in deals if item.get("category") == category]
+    if query:
+        deals = [
+            item for item in deals
+            if query in (item.get("title", "") + " " + item.get("description", "")).lower()
+        ]
 
-        if not username or not password:
-            flash("Заполни логин и пароль")
-            return redirect(url_for("register"))
+    categories = sorted({
+        item.get("category", "Другое")
+        for item in load_deals()
+        if item.get("title") and item.get("url")
+    })
+    return render_template(
+        "index.html",
+        deals=deals,
+        categories=categories,
+        active_category=category,
+        query=request.args.get("q", ""),
+    )
 
-        conn = get_db()
-        try:
-            conn.execute(
-                "INSERT INTO users (username, password, balance) VALUES (?, ?, ?)",
-                (username, generate_password_hash(password), 0)
-            )
-            conn.commit()
-            flash("Регистрация успешна. Теперь войди в аккаунт.")
-            return redirect(url_for("login"))
-        except sqlite3.IntegrityError:
-            flash("Такой логин уже занят")
-            return redirect(url_for("register"))
-        finally:
-            conn.close()
 
-    return render_template("register.html")
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        username = request.form["username"].strip()
-        password = request.form["password"].strip()
 
-        conn = get_db()
-        user = conn.execute(
-            "SELECT * FROM users WHERE username = ?",
-            (username,)
-        ).fetchone()
-        conn.close()
+@app.get("/go/<int:deal_id>")
+def go_to_deal(deal_id):
+    for deal in load_deals():
+        if deal.get("id") == deal_id and deal.get("url", "").startswith(("https://", "http://")):
+            from flask import redirect
+            return redirect(deal["url"])
+    abort(404)
 
-        if user and check_password_hash(user["password"], password):
-            session["user_id"] = user["id"]
-            session["username"] = user["username"]
-            return redirect(url_for("dashboard"))
-        else:
-            flash("Неверный логин или пароль")
-            return redirect(url_for("login"))
 
-    return render_template("login.html")
+@app.errorhandler(404)
+def not_found(_error):
+    return render_template("404.html"), 404
 
-@app.route("/dashboard")
-@login_required
-def dashboard():
-    conn = get_db()
-    user = conn.execute(
-        "SELECT * FROM users WHERE id = ?",
-        (session["user_id"],)
-    ).fetchone()
-    conn.close()
-    return render_template("dashboard.html", user=user)
-
-@app.route("/logout")
-def logout():
-    session.clear()
-    return redirect(url_for("index"))
-
-@app.route("/deposit-demo", methods=["POST"])
-@login_required
-def deposit_demo():
-    amount = float(request.form.get("amount", 0))
-    if amount > 0:
-        conn = get_db()
-        conn.execute(
-            "UPDATE users SET balance = balance + ? WHERE id = ?",
-            (amount, session["user_id"])
-        )
-        conn.commit()
-        conn.close()
-    return redirect(url_for("dashboard"))
 
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
