@@ -20,3 +20,20 @@
 .button-dark:hover{background:#18563c}
 @media(max-width:760px){.deal-grid{grid-template-columns:1fr}}
 @media(min-width:761px) and (max-width:980px){.deal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.guide-card{display:flex;flex-direction:column;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.2s}
+.guide-card:hover{border-color:#8bb89a;transform:translateY(-2px);box-shadow:0 10px 25px #17231e0b}
+.guide-card span{font-size:9px;letter-spacing:1.2px;color:var(--green);font-weight:800}
+.guide-card b{font-size:16px;line-height:1.35;margin:16px 0 8px}
+.guide-card small{font-size:11px;line-height:1.6;color:var(--muted)}
+.guide-card em{font-size:11px;font-style:normal;font-weight:800;color:var(--green);margin-top:auto;padding-top:18px}
+.guide-article{max-width:820px;margin:0 auto;padding:70px 26px 90px}
+.guide-article h1{font-size:clamp(38px,6vw,58px);letter-spacing:-2.5px;line-height:1.1;margin:0 0 20px}
+.guide-article h2{font-size:22px;letter-spacing:-.7px;margin:34px 0 10px}
+.guide-article p,.guide-article li{font-size:14px;line-height:1.9;color:#58665e}
+.guide-article .guide-lead{font-size:18px;line-height:1.7;color:#526158;margin:0 0 32px}
+.guide-article ul{padding-left:22px}
+.guide-article .guide-note{background:#eef4ee;border-radius:12px;padding:17px;font-size:12px}
+.guide-article .primary-button{margin-top:24px;width:max-content}
+@media(max-width:760px){.guide-grid{grid-template-columns:1fr}.guide-article{padding:48px 23px 65px}.guide-article h1{font-size:39px}.guide-article h2{font-size:20px}.guide-article p,.guide-article li{font-size:13px}}
